@@ -12,28 +12,35 @@ origin: rl.Vector2 = .init(0.0, 0.0),
 scale: rl.Vector2 = .init(1.0, 1.0),
 rotation: f32 = 0.0,
 
-pub fn init(texture: *rl.Texture2D) Self {
-    return .{ .texture = texture.* };
-}
-
-pub fn from(image_path: [:0]const u8) !Self {
-    const image = try rl.loadImage(image_path);
-    defer image.unload();
+pub fn init(texture_path: [:0]const u8) !Self {
+    const texture: rl.Texture2D = try .init(texture_path);
     return .{
-        .texture = try .fromImage(image),
+        .texture = texture,
         .source_rect = .init(
             0.0,
             0.0,
-            @floatFromInt(image.width),
-            @floatFromInt(image.height),
+            @floatFromInt(texture.width),
+            @floatFromInt(texture.height),
+        ),
+    };
+}
+
+pub fn fromTexture(texture: *rl.Texture2D) Self {
+    return .{
+        .texture = texture.*,
+        .source_rect = .init(
+            0.0,
+            0.0,
+            @floatFromInt(texture.width),
+            @floatFromInt(texture.height),
         ),
     };
 }
 
 pub fn centerOrigin(self: *Self) void {
     self.origin = .init(
-        self.source_rect.width,
-        self.source_rect.height,
+        self.source_rect.width / 2.0,
+        self.source_rect.height / 2.0,
     );
 }
 
@@ -44,9 +51,9 @@ pub fn deinit(self: *Self) void {
 
 pub fn draw(self: *Self) void {
     self.texture.drawPro(self.source_rect, .init(
-        self.position.x,
-        self.position.y,
+        self.position.x - self.origin.x * self.scale.x,
+        self.position.y - self.origin.y * self.scale.y,
         self.source_rect.width * self.scale.x,
         self.source_rect.height * self.scale.y,
-    ), self.origin, self.rotation, self.color);
+    ), .zero(), self.rotation, self.color);
 }

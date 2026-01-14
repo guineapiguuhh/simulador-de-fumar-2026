@@ -33,6 +33,12 @@ pub fn build(b: *std.Build) void {
     const run_step = b.step("run", "Run the app");
 
     const run_cmd = b.addRunArtifact(exe);
+    const resources = b.addInstallDirectory(.{
+        .install_dir = .{ .custom = "" },
+        .install_subdir = "bin/res",
+        .source_dir = b.path("res"),
+    });
+    run_cmd.step.dependOn(&resources.step);
     run_step.dependOn(&run_cmd.step);
 
     run_cmd.step.dependOn(b.getInstallStep());

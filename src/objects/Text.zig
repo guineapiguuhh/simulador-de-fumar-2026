@@ -3,10 +3,10 @@ const std = @import("std");
 
 const Self = @This();
 
-text: []const u8 = "",
+text: [:0]const u8 = "",
 font: rl.Font,
-size: f32 = 16.0,
-spacing: f32 = 20.0,
+size: f32 = 30.0,
+spacing: f32 = 4.0,
 color: rl.Color = .white,
 
 position: rl.Vector2 = .init(0.0, 0.0),
@@ -25,7 +25,7 @@ pub fn from(font_path: [:0]const u8) !Self {
 pub fn draw(self: *Self) void {
     rl.drawTextPro(
         self.font,
-        rl.textFormat("%s", .{self.text}),
+        self.text,
         self.position,
         self.origin,
         self.rotation,
