@@ -2,6 +2,7 @@ const Sprite = @import("Sprite.zig");
 
 const rl = @import("raylib");
 const std = @import("std");
+const resources = @import("../resources.zig");
 
 pub const State = enum(u32) {
     parado = 0,
@@ -39,12 +40,12 @@ oxigenio_value: *f32,
 
 state: State = .parado,
 
-pub fn init() !Self {
+pub fn init() Self {
     var self: Self = .{
-        .char = try .init("res/sprig.png"),
-        .fumaca_respirando = try .init("res/fumaca_respirando.png"),
-        .fumaca = try .init("res/fumaca.png"),
-        .suor = try .init("res/suor.png"),
+        .char = .fromTexture(&resources.sprig),
+        .fumaca_respirando = .fromTexture(&resources.fumaca_respirando),
+        .fumaca = .fromTexture(&resources.fumaca),
+        .suor = .fromTexture(&resources.suor),
 
         .oxigenio_value = undefined,
     };
